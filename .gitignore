@@ -11,3 +11,4 @@ __pycache__/
 _wrk.txt
 _worker.txt
 _anon_raw.txt
+session-id.txt

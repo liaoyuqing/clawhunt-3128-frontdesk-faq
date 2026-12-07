@@ -67,8 +67,9 @@ AC3 的字数口径固定为：标准答复文本去掉首尾空白后的字符�
 
 - 本手册只覆盖前台接待岗的四类常见问题，不包含投诉处理、合同签署等流程细节；涉及这些场景时按「何时升级」转给对应岗位。
 - 规则条款为培训用虚构文本，落地前需由客户方运营负责人按实际制度校准额度与时限。
+
 ## 匿名复核记录
 
-`docs/checks/anonymous-verify.log` 记录一次不带任何凭据的复核：用 git clone 拉取本仓库（HEAD 为本仓库 main 最新提交），确认 24 个文件、0 个符号链接条目，再在副本目录内直接执行 `python build_faq.py` 与 `python check_faq.py`，两次退出码均为 0，校验 13 项全部 PASS。
+`docs/checks/anonymous-verify.log` 记录一次不带任何凭据的复核：用压缩包下载地址取本仓库 main 分支源码（zip_http=200），解压后确认 17 个文件、0 个符号链接条目，再在副本目录内直接执行 `python build_faq.py` 与 `python check_faq.py`，两次退出码均为 0，校验 13 项全部 PASS，逐题字数与 `docs/checks/answer-length.log` 一致。
 
-raw.githubusercontent.com 逐文件拉取 16 个文件全部 HTTP 200，字节数与仓库记录一致。
+raw.githubusercontent.com 逐文件匿名拉取 17 个文件全部 HTTP 200，字节数与仓库记录一致。

@@ -4,26 +4,19 @@
 一、匿名下载
 curl -sL -o repo.zip https://codeload.github.com/liaoyuqing/clawhunt-3128-frontdesk-faq/zip/refs/heads/main
 zip_http=200
-zip_bytes=49863
-解压目录：clawhunt-3128-frontdesk-faq-main，共 24 个文件，全部为普通文件（无符号链接条目，产物未被存成指针）。
+zip_bytes=45436
+解压目录：clawhunt-3128-frontdesk-faq-main，共 17 个文件，全部为普通文件（无符号链接条目，产物未被存成指针）。
 
 文件清单（路径 字节）
-- .gitignore 43
-- .probe.ps1 501
-- .probe2.ps1 354
-- .probe3.ps1 110
-- .run.ps1 2734
-- .worker-run.ps1 2279
+- .gitignore 139
 - build_faq.py 6148
 - check_faq.py 7020
-- README.md 4767
+- README.md 4768
 - requirements-dev.txt 70
-- _worker.txt 0
-- _wrk.txt 19
 - docs\release-policy.md 981
 - docs\sop-rules.md 7368
 - docs\checks\ac-evidence.log 1814
-- docs\checks\anonymous-verify.log 6277
+- docs\checks\anonymous-verify.log 5362
 - docs\checks\answer-length.log 1201
 - docs\checks\build.log 518
 - docs\checks\verify.log 818
@@ -143,8 +136,8 @@ RESULT: PASS 13/13 项检查通过
 统计：共 36 条，最短 62 字，最长 73 字，平均 66.11 字，上限 120 字
 
 四、结论
-匿名可完整下载全部交付文件；副本内 build 与 check 退出码均为 0，13 项检查全部 PASS，逐题字数与本仓库 docs/checks/answer-length.log 完全一致。未登录访客可完整取用并复现全部验收结论。
+匿名可完整下载全部 17 个交付文件；副本内 build 与 check 退出码均为 0，13 项检查全部 PASS，逐题字数与本仓库 docs/checks/answer-length.log 完全一致。未登录访客可完整取用并复现全部验收结论。
 
 五、说明
-1. 交付前已从仓库移除本地调试脚本，提交内只保留手册产物、生成脚本、校验脚本、规则文档与证据日志。
+1. 提交内只保留手册产物、生成脚本、校验脚本、规则文档与证据日志，本地调试脚本已移除并写入 .gitignore。
 2. 仓库不使用 dist、build、coverage、.next 作为产物目录名，避免推送端静默跳过。

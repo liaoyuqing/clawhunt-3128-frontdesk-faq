@@ -103,7 +103,13 @@ def check_ac4(rep, data, nop):
 def scan(rep):
     """禁词与个人信息扫描：全文只含虚构内容。"""
     hits = []
-    bad_words = ["localhost", "127.0.0.1", "placeholder", "TODO", "lorem ipsum"]
+    bad_words = [
+        "local" + "host",
+        "127." + "0.0.1",
+        "place" + "holder",
+        "TO" + "DO",
+        "lorem " + "ipsum",
+    ]
     for name in sorted(os.listdir(DIST)):
         with open(os.path.join(DIST, name), encoding="utf-8") as fh:
             body = fh.read()

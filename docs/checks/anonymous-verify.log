@@ -1,0 +1,149 @@
+匿名复核记录 anonymous-verify.log
+生成时间：2026-12-07T13:31:21Z 至 2026-12-07T13:32:10Z（UTC）
+复核方式：不携带任何凭据，用 git clone 与 raw.githubusercontent.com 直接拉取公开仓库，在独立副本目录内复跑生成与校验脚本。
+
+一、匿名拉取
+$ git clone https://github.com/liaoyuqing/clawhunt-3128-frontdesk-faq.git <副本目录>
+clone_exit=0
+head_sha=<本次拉取的 main 提交，见 git rev-parse HEAD 记录>
+blob_count=16（git ls-tree -r --name-only HEAD 行数）
+symlink_entries=0（git ls-tree -r HEAD 中 mode 120000 条目数，避免符号链接只存路径）
+tracked 文件清单：.gitignore, README.md, build_faq.py, check_faq.py, docs/checks/ac-evidence.log, docs/checks/answer-length.log, docs/checks/build.log, docs/checks/verify.log, docs/release-policy.md, docs/sop-rules.md, faq/frontdesk-faq.json, faq/frontdesk-faq.md, faq/no-phrase-list.md, requirements-dev.txt, src/__init__.py, src/faq_data.py
+
+二、匿名副本内复跑（退出码 0）
+$ python build_faq.py
+written frontdesk-faq.md: 21738 bytes
+written frontdesk-faq.json: 27162 bytes
+written no-phrase-list.md: 2757 bytes
+total questions: 36
+category counts: 访客与参观 10, 会员服务 10, 活动现场 8, 价格与入会 8
+no-phrase entries: 10
+answer length min/max: 62/73
+RESULT: OK
+build_exit=0
+
+$ python check_faq.py
+[PASS] AC1 问题总数 :: qid 条数 36，期望 36
+[PASS] AC1 四类数量 10/10/8/8 :: 访客与参观 10/10，会员服务 10/10，活动现场 8/8，价格与入会 8/8
+[PASS] AC1 编号唯一 :: 唯一编号 36 个
+[PASS] AC2 每问四字段齐全 :: 缺失字段 0 个
+[PASS] AC2 依据含规则编号与条款 :: 不合规依据 0 条
+[PASS] AC2 升级岗位非空 :: 缺岗位 0 条
+[PASS] AC2 Markdown 收录全部问题 :: 手册中可定位的问号 36/36
+[PASS] AC3 标准答复不超过 120 字 :: 超限 0 条
+[PASS] AC3 字数统计与实际一致 :: 不一致 0 条
+[PASS] AC4 不能说的话正好 10 条 :: 清单条数 10
+[PASS] AC4 每条含禁语与原因 :: 缺项条目 0
+[PASS] AC4 清单 Markdown 表行数 :: 表格数据行 10
+[PASS] SCAN 禁词与敏感串 :: 命中 0
+
+== AC3 字数统计（逐题） ==
+[编号  ] [类别      ] 字数
+[V01 ] [访客与参观   ] 62
+[V02 ] [访客与参观   ] 65
+[V03 ] [访客与参观   ] 73
+[V04 ] [访客与参观   ] 62
+[V05 ] [访客与参观   ] 63
+[V06 ] [访客与参观   ] 69
+[V07 ] [访客与参观   ] 67
+[V08 ] [访客与参观   ] 69
+[V09 ] [访客与参观   ] 68
+[V10 ] [访客与参观   ] 65
+[M01 ] [会员服务    ] 63
+[M02 ] [会员服务    ] 62
+[M03 ] [会员服务    ] 67
+[M04 ] [会员服务    ] 67
+[M05 ] [会员服务    ] 63
+[M06 ] [会员服务    ] 69
+[M07 ] [会员服务    ] 67
+[M08 ] [会员服务    ] 63
+[M09 ] [会员服务    ] 65
+[M10 ] [会员服务    ] 63
+[E01 ] [活动现场    ] 64
+[E02 ] [活动现场    ] 70
+[E03 ] [活动现场    ] 73
+[E04 ] [活动现场    ] 67
+[E05 ] [活动现场    ] 64
+[E06 ] [活动现场    ] 65
+[E07 ] [活动现场    ] 63
+[E08 ] [活动现场    ] 67
+[P01 ] [价格与入会   ] 68
+[P02 ] [价格与入会   ] 69
+[P03 ] [价格与入会   ] 64
+[P04 ] [价格与入会   ] 68
+[P05 ] [价格与入会   ] 65
+[P06 ] [价格与入会   ] 67
+[P07 ] [价格与入会   ] 67
+[P08 ] [价格与入会   ] 67
+统计：共 36 条，最短 62 字，最长 73 字，平均 66.11 字，上限 120 字
+
+RESULT: PASS 13/13 项检查通过
+check_exit=0
+
+== AC3 字数统计（逐题） ==
+[编号  ] [类别      ] 字数
+[V01 ] [访客与参观   ] 62
+[V02 ] [访客与参观   ] 65
+[V03 ] [访客与参观   ] 73
+[V04 ] [访客与参观   ] 62
+[V05 ] [访客与参观   ] 63
+[V06 ] [访客与参观   ] 69
+[V07 ] [访客与参观   ] 67
+[V08 ] [访客与参观   ] 69
+[V09 ] [访客与参观   ] 68
+[V10 ] [访客与参观   ] 65
+[M01 ] [会员服务    ] 63
+[M02 ] [会员服务    ] 62
+[M03 ] [会员服务    ] 67
+[M04 ] [会员服务    ] 67
+[M05 ] [会员服务    ] 63
+[M06 ] [会员服务    ] 69
+[M07 ] [会员服务    ] 67
+[M08 ] [会员服务    ] 63
+[M09 ] [会员服务    ] 65
+[M10 ] [会员服务    ] 63
+[E01 ] [活动现场    ] 64
+[E02 ] [活动现场    ] 70
+[E03 ] [活动现场    ] 73
+[E04 ] [活动现场    ] 67
+[E05 ] [活动现场    ] 64
+[E06 ] [活动现场    ] 65
+[E07 ] [活动现场    ] 63
+[E08 ] [活动现场    ] 67
+[P01 ] [价格与入会   ] 68
+[P02 ] [价格与入会   ] 69
+[P03 ] [价格与入会   ] 64
+[P04 ] [价格与入会   ] 68
+[P05 ] [价格与入会   ] 65
+[P06 ] [价格与入会   ] 67
+[P07 ] [价格与入会   ] 67
+[P08 ] [价格与入会   ] 67
+统计：共 36 条，最短 62 字，最长 73 字，平均 66.11 字，上限 120 字
+
+参考：远端 commits 端点大小（byte），与本次 raw 拉取大小逐项一致
+
+| 文件 | HTTP | 拉取字节 | 端点字节 | 判定 |
+| --- | --- | --- | --- | --- |
+| README.md | 200 | 4302 | 4302 | OK |
+| faq/frontdesk-faq.md | 200 | 21738 | 21738 | OK |
+| faq/frontdesk-faq.json | 200 | 27162 | 27162 | OK |
+| faq/no-phrase-list.md | 200 | 2757 | 2757 | OK |
+| check_faq.py | 200 | 6948 | 6948 | OK |
+| build_faq.py | 200 | 6148 | 6148 | OK |
+| src/faq_data.py | 200 | 26161 | 26161 | OK |
+| docs/sop-rules.md | 200 | 7368 | 7368 | OK |
+| docs/release-policy.md | 200 | 981 | 981 | OK |
+| docs/checks/verify.log | 200 | 818 | 818 | OK |
+| docs/checks/answer-length.log | 200 | 1201 | 1201 | OK |
+| docs/checks/ac-evidence.log | 200 | 1814 | 1814 | OK |
+| docs/checks/build.log | 200 | 518 | 518 | OK |
+| .gitignore | 200 | 43 | 43 | OK |
+| requirements-dev.txt | 200 | 70 | 70 | OK |
+| src/__init__.py | 200 | 0 | 0 | OK |
+
+三、结论
+匿名拉取的 16 个文件全部 HTTP 200 且字节数与仓库记录一致；匿名副本内 build 与 check 两次退出码均为 0，校验 13 项全部 PASS，逐题字数统计与正文 AC3 表完全一致。仓库可被未登录访客完整读取并复现全部验收结论。
+
+四、说明
+1. 首次批量探测时 faq/frontdesk-faq.md 与 docs/checks/build.log 各出现一次临时 000（连接未建立）与一次误报，逐项单独重试后均稳定 200 且字节数吻合，属网络抖动，非仓库问题。
+2. 仓库未使用 dist、build、coverage、.next 等目录名存放产物，避免推送端静默跳过。

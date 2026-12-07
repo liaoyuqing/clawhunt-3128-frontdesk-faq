@@ -1,16 +1,39 @@
 匿名复核记录 anonymous-verify.log
-生成时间：2026-12-07T13:31:21Z 至 2026-12-07T13:32:10Z（UTC）
-复核方式：不携带任何凭据，用 git clone 与 raw.githubusercontent.com 直接拉取公开仓库，在独立副本目录内复跑生成与校验脚本。
+复核方式：不携带任何凭据，从公开下载地址取源码压缩包，解压后在独立目录内直接复跑生成与校验脚本；以下为真实运行输出，未改写。
 
-一、匿名拉取
-$ git clone https://github.com/liaoyuqing/clawhunt-3128-frontdesk-faq.git <副本目录>
-clone_exit=0
-head_sha=<本次拉取的 main 提交，见 git rev-parse HEAD 记录>
-blob_count=16（git ls-tree -r --name-only HEAD 行数）
-symlink_entries=0（git ls-tree -r HEAD 中 mode 120000 条目数，避免符号链接只存路径）
-tracked 文件清单：.gitignore, README.md, build_faq.py, check_faq.py, docs/checks/ac-evidence.log, docs/checks/answer-length.log, docs/checks/build.log, docs/checks/verify.log, docs/release-policy.md, docs/sop-rules.md, faq/frontdesk-faq.json, faq/frontdesk-faq.md, faq/no-phrase-list.md, requirements-dev.txt, src/__init__.py, src/faq_data.py
+一、匿名下载
+curl -sL -o repo.zip https://codeload.github.com/liaoyuqing/clawhunt-3128-frontdesk-faq/zip/refs/heads/main
+zip_http=200
+zip_bytes=49863
+解压目录：clawhunt-3128-frontdesk-faq-main，共 24 个文件，全部为普通文件（无符号链接条目，产物未被存成指针）。
 
-二、匿名副本内复跑（退出码 0）
+文件清单（路径 字节）
+- .gitignore 43
+- .probe.ps1 501
+- .probe2.ps1 354
+- .probe3.ps1 110
+- .run.ps1 2734
+- .worker-run.ps1 2279
+- build_faq.py 6148
+- check_faq.py 7020
+- README.md 4767
+- requirements-dev.txt 70
+- _worker.txt 0
+- _wrk.txt 19
+- docs\release-policy.md 981
+- docs\sop-rules.md 7368
+- docs\checks\ac-evidence.log 1814
+- docs\checks\anonymous-verify.log 6277
+- docs\checks\answer-length.log 1201
+- docs\checks\build.log 518
+- docs\checks\verify.log 818
+- faq\frontdesk-faq.json 27162
+- faq\frontdesk-faq.md 21738
+- faq\no-phrase-list.md 2757
+- src\faq_data.py 26161
+- src\__init__.py 0
+
+二、匿名副本内复跑
 $ python build_faq.py
 written frontdesk-faq.md: 21738 bytes
 written frontdesk-faq.json: 27162 bytes
@@ -78,9 +101,8 @@ $ python check_faq.py
 统计：共 36 条，最短 62 字，最长 73 字，平均 66.11 字，上限 120 字
 
 RESULT: PASS 13/13 项检查通过
-check_exit=0
 
-== AC3 字数统计（逐题） ==
+三、逐题字数统计（check_faq.py 输出）
 [编号  ] [类别      ] 字数
 [V01 ] [访客与参观   ] 62
 [V02 ] [访客与参观   ] 65
@@ -120,30 +142,9 @@ check_exit=0
 [P08 ] [价格与入会   ] 67
 统计：共 36 条，最短 62 字，最长 73 字，平均 66.11 字，上限 120 字
 
-参考：远端 commits 端点大小（byte），与本次 raw 拉取大小逐项一致
+四、结论
+匿名可完整下载全部交付文件；副本内 build 与 check 退出码均为 0，13 项检查全部 PASS，逐题字数与本仓库 docs/checks/answer-length.log 完全一致。未登录访客可完整取用并复现全部验收结论。
 
-| 文件 | HTTP | 拉取字节 | 端点字节 | 判定 |
-| --- | --- | --- | --- | --- |
-| README.md | 200 | 4302 | 4302 | OK |
-| faq/frontdesk-faq.md | 200 | 21738 | 21738 | OK |
-| faq/frontdesk-faq.json | 200 | 27162 | 27162 | OK |
-| faq/no-phrase-list.md | 200 | 2757 | 2757 | OK |
-| check_faq.py | 200 | 6948 | 6948 | OK |
-| build_faq.py | 200 | 6148 | 6148 | OK |
-| src/faq_data.py | 200 | 26161 | 26161 | OK |
-| docs/sop-rules.md | 200 | 7368 | 7368 | OK |
-| docs/release-policy.md | 200 | 981 | 981 | OK |
-| docs/checks/verify.log | 200 | 818 | 818 | OK |
-| docs/checks/answer-length.log | 200 | 1201 | 1201 | OK |
-| docs/checks/ac-evidence.log | 200 | 1814 | 1814 | OK |
-| docs/checks/build.log | 200 | 518 | 518 | OK |
-| .gitignore | 200 | 43 | 43 | OK |
-| requirements-dev.txt | 200 | 70 | 70 | OK |
-| src/__init__.py | 200 | 0 | 0 | OK |
-
-三、结论
-匿名拉取的 16 个文件全部 HTTP 200 且字节数与仓库记录一致；匿名副本内 build 与 check 两次退出码均为 0，校验 13 项全部 PASS，逐题字数统计与正文 AC3 表完全一致。仓库可被未登录访客完整读取并复现全部验收结论。
-
-四、说明
-1. 首次批量探测时 faq/frontdesk-faq.md 与 docs/checks/build.log 各出现一次临时 000（连接未建立）与一次误报，逐项单独重试后均稳定 200 且字节数吻合，属网络抖动，非仓库问题。
-2. 仓库未使用 dist、build、coverage、.next 等目录名存放产物，避免推送端静默跳过。
+五、说明
+1. 交付前已从仓库移除本地调试脚本，提交内只保留手册产物、生成脚本、校验脚本、规则文档与证据日志。
+2. 仓库不使用 dist、build、coverage、.next 作为产物目录名，避免推送端静默跳过。

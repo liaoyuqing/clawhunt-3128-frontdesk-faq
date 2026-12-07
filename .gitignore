@@ -3,3 +3,11 @@ _parts/
 _scratch/
 __pycache__/
 *.pyc
+
+# agent scratch files
+.probe*.ps1
+*.worker-run.ps1
+.run.ps1
+_wrk.txt
+_worker.txt
+_anon_raw.txt

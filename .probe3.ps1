@@ -1,1 +1,0 @@
-node 'E:\AI接单\.dsh\skills\clawhunt-bidding\scripts\repo-queue.mjs' list --status pending 2>&1 | Out-String

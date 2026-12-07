@@ -1,0 +1,14 @@
+AC | 检查项 | 方法 | 预期 | 实测 | 证据文件
+AC1 | 问题总数 36 | python check_faq.py，统计 frontdesk-faq.json 的 questions 条数 | 36 | 36 | docs/checks/verify.log
+AC1 | 四类数量 10/10/8/8 | 按 category_name 分组计数，与 10/10/8/8 比较 | 10/10/8/8 | 访客与参观 10、会员服务 10、活动现场 8、价格与入会 8 | docs/checks/verify.log
+AC1 | 编号唯一 | 对 qid 做集合去重后比对长度 | 36 个唯一编号 | 36 个 | docs/checks/verify.log
+AC2 | 每问四字段齐全 | 逐题检查 answer、rule、escalate_when、escalate_to 非空 | 缺失 0 | 缺失 0 | docs/checks/verify.log
+AC2 | 依据含规则编号与条款 | 正则匹配《编号 名称》第 N 条：说明 | 不合规 0 | 不合规 0 | docs/checks/verify.log
+AC2 | 升级岗位非空 | 逐题检查 escalate_to | 缺岗位 0 | 缺岗位 0 | docs/checks/verify.log
+AC2 | 手册收录全部问题 | 在 frontdesk-faq.md 中查找「编号. 问题」 | 36/36 | 36/36 | docs/checks/verify.log
+AC3 | 标准答复不超过 120 字 | 逐题 len(answer.strip()) 与 120 比较 | 超限 0 | 超限 0，最短 62 字，最长 73 字，平均 66.11 字 | docs/checks/answer-length.log
+AC3 | 字数统计与实际一致 | json 中 answer_length 与现算长度比对 | 不一致 0 | 不一致 0 | docs/checks/verify.log
+AC4 | 不能说的话正好 10 条 | 统计 no_phrases 条数 | 10 | 10 | docs/checks/verify.log
+AC4 | 每条含禁语与原因 | 逐条检查 text 与 reason | 缺项 0 | 缺项 0 | docs/checks/verify.log
+AC4 | 清单 Markdown 表行数 | 统计 no-phrase-list.md 中以「| N」开头的行 | 10 | 10 | docs/checks/verify.log
+SCAN | 禁词与敏感串 | 对 dist 三个文件扫描本机地址、裸 IP、占位词、长十六进制串 | 命中 0 | 命中 0 | docs/checks/verify.log

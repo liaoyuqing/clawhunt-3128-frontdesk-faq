@@ -8,12 +8,12 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| docs/dist/frontdesk-faq.md | FAQ 手册正本（Markdown），36 问按四类分节，每问含标准答复、依据、何时升级、升级岗位、答复字数 |
-| docs/dist/frontdesk-faq.json | 同一份内容的机器可读版，顶层含 total、answer_limit、categories、questions、no_phrases |
-| docs/dist/no-phrase-list.md | 「不能说的话」清单 10 条（禁语、原因、对应规则、涉及类别） |
+| faq/frontdesk-faq.md | FAQ 手册正本（Markdown），36 问按四类分节，每问含标准答复、依据、何时升级、升级岗位、答复字数 |
+| faq/frontdesk-faq.json | 同一份内容的机器可读版，顶层含 total、answer_limit、categories、questions、no_phrases |
+| faq/no-phrase-list.md | 「不能说的话」清单 10 条（禁语、原因、对应规则、涉及类别） |
 | src/faq_data.py | 唯一数据源：36 问、16 条虚构规则目录、10 条禁语 |
-| build_faq.py | 由数据源生成 docs/dist 下三个文件 |
-| check_faq.py | 黑盒读取 docs/dist 产物，逐条核对四条验收标准并输出逐题字数统计 |
+| build_faq.py | 由数据源生成 faq 下三个文件 |
+| check_faq.py | 黑盒读取 faq 目录产物，逐条核对四条验收标准并输出逐题字数统计 |
 | docs/sop-rules.md | 规则目录与关键条款节选、升级矩阵（FAQ「依据」栏引用的虚构规则全文摘要） |
 | docs/checks/verify.log | 校验脚本完整输出（13 项检查） |
 | docs/checks/answer-length.log | AC3 逐题字数统计原始输出 |
@@ -57,7 +57,7 @@ AC3 的字数口径固定为：标准答复文本去掉首尾空白后的字符�
 
 1. 运行 `python check_faq.py`，输出中「AC3 字数统计（逐题）」段落逐条列出编号、类别与字数，最后一行是全部 36 条的最短、最长、平均字数与 120 字上限。
 2. 运行 `python check_faq.py --evidence` 时，同一份表格写入 docs/checks/answer-length.log，可直接与本文档对照。
-3. 手工复核任一条：打开 docs/dist/frontdesk-faq.md 找到对应问号下的「标准答复：」一行，去掉行首标记后对剩余文本取字符长度，即为统计值；docs/dist/frontdesk-faq.json 中每题另有 answer_length 字段与之一致。
+3. 手工复核任一条：打开 faq/frontdesk-faq.md 找到对应问号下的「标准答复：」一行，去掉行首标记后对剩余文本取字符长度，即为统计值；faq/frontdesk-faq.json 中每题另有 answer_length 字段与之一致。
 
 ## 虚构声明
 

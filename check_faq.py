@@ -3,7 +3,7 @@
 用法：python check_faq.py [--evidence]
   --evidence  额外把证据日志写入 docs/checks/
 退出码：全部通过 0；任一检查失败 1。
-本脚本黑盒读取 docs/dist/ 下的产物文件，不 import 数据源，保证校验的是实际交付物。
+本脚本黑盒读取 faq/ 下的产物文件，不 import 数据源，保证校验的是实际交付物。
 """
 import json
 import os
@@ -11,7 +11,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DIST = os.path.join(ROOT, "docs", "dist")
+DIST = os.path.join(ROOT, "faq")
 CHECKS_DIR = os.path.join(ROOT, "docs", "checks")
 ANSWER_LIMIT = 120
 EXPECT = {"访客与参观": 10, "会员服务": 10, "活动现场": 8, "价格与入会": 8}

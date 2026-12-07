@@ -1,7 +1,7 @@
-"""生成 FAQ Markdown 与 JSON：只读取 src/faq_data.py，产物写入 docs/dist/。
+"""生成 FAQ Markdown 与 JSON：只读取 src/faq_data.py，产物写入 faq/。
 
 用法：python build_faq.py
-产物：docs/dist/frontdesk-faq.md、docs/dist/frontdesk-faq.json、docs/dist/no-phrase-list.md
+产物：faq/frontdesk-faq.md、faq/frontdesk-faq.json、faq/no-phrase-list.md
 """
 import json
 import os
@@ -10,7 +10,7 @@ import sys
 from src.faq_data import CATEGORIES, NOPHRASES, QUESTIONS, RULEBOOK
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DIST = os.path.join(ROOT, "docs", "dist")
+DIST = os.path.join(ROOT, "faq")
 ANSWER_LIMIT = 120
 FIELDS = ["question", "answer", "rule", "escalate_when", "escalate_to"]
 
